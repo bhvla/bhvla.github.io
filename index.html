@@ -4,517 +4,461 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
-  <!-- Primary Meta Tags -->
-  <!-- TODO: Replace with your paper title and author names -->
-  <meta name="title" content="PAPER_TITLE - AUTHOR_NAMES">
-  <!-- TODO: Write a compelling 150-160 character description of your research -->
-  <meta name="description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Add 5-10 relevant keywords for your research area -->
-  <meta name="keywords" content="KEYWORD1, KEYWORD2, KEYWORD3, machine learning, computer vision, AI">
-  <!-- TODO: List all authors -->
-  <meta name="author" content="FIRST_AUTHOR_NAME, SECOND_AUTHOR_NAME">
-  <meta name="robots" content="index, follow">
+  <meta name="title" content="BhVLA: Unified Vision-Language-Action Model for Test-Time In-Context Adaptation">
+  <meta name="description" content="BhVLA is a unified VLA model enabling test-time in-context adaptation through behavioral reasoning.">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="language" content="English">
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="article">
-  <!-- TODO: Replace with your institution or lab name -->
-  <meta property="og:site_name" content="INSTITUTION_OR_LAB_NAME">
-  <!-- TODO: Same as paper title above -->
-  <meta property="og:title" content="PAPER_TITLE">
-  <!-- TODO: Same as description above -->
-  <meta property="og:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Replace with your actual website URL -->
-  <meta property="og:url" content="https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE">
-  <!-- TODO: Create a 1200x630px preview image and update path -->
-  <meta property="og:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PAPER_TITLE - Research Preview">
-  <meta property="article:published_time" content="2024-01-01T00:00:00.000Z">
-  <meta property="article:author" content="FIRST_AUTHOR_NAME">
-  <meta property="article:section" content="Research">
-  <meta property="article:tag" content="KEYWORD1">
-  <meta property="article:tag" content="KEYWORD2">
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- TODO: Replace with your lab/institution Twitter handle -->
-  <meta name="twitter:site" content="@YOUR_TWITTER_HANDLE">
-  <!-- TODO: Replace with first author's Twitter handle -->
-  <meta name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
-  <!-- TODO: Same as paper title above -->
-  <meta name="twitter:title" content="PAPER_TITLE">
-  <!-- TODO: Same as description above -->
-  <meta name="twitter:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Same as social preview image above -->
-  <meta name="twitter:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
-  <meta name="twitter:image:alt" content="PAPER_TITLE - Research Preview">
-
-  <!-- Academic/Research Specific -->
-  <meta name="citation_title" content="PAPER_TITLE">
-  <meta name="citation_author" content="FIRST_AUTHOR_LAST, FIRST_AUTHOR_FIRST">
-  <meta name="citation_author" content="SECOND_AUTHOR_LAST, SECOND_AUTHOR_FIRST">
-  <meta name="citation_publication_date" content="2024">
-  <meta name="citation_conference_title" content="CONFERENCE_NAME">
-  <meta name="citation_pdf_url" content="https://YOUR_DOMAIN.com/static/pdfs/paper.pdf">
+  <title>BhVLA</title>
   
-  <!-- Additional SEO -->
-  <meta name="theme-color" content="#2563eb">
-  <meta name="msapplication-TileColor" content="#2563eb">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  
-  <!-- Preconnect for performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
-  <link rel="preconnect" href="https://documentcloud.adobe.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-
-
-  <!-- TODO: Replace with your paper title and authors -->
-  <title>PAPER_TITLE - AUTHOR_NAMES | Academic Research</title>
-  
-  <!-- Favicon and App Icons -->
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/favicon.ico">
   
-  <!-- Critical CSS - Load synchronously -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  
-  <!-- Fallback for browsers that don't support preload -->
-  <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
-  
-  <!-- Fonts - Optimized loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
   <script defer src="static/js/index.js"></script>
-  
-  <!-- Structured Data for Academic Papers -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "PAPER_TITLE",
-    "description": "BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS",
-    "author": [
-      {
-        "@type": "Person",
-        "name": "FIRST_AUTHOR_NAME",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "INSTITUTION_NAME"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "SECOND_AUTHOR_NAME",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "INSTITUTION_NAME"
-        }
-      }
-    ],
-    "datePublished": "2024-01-01",
-    "publisher": {
-      "@type": "Organization",
-      "name": "CONFERENCE_OR_JOURNAL_NAME"
-    },
-    "url": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE",
-    "image": "https://YOUR_DOMAIN.com/static/images/social_preview.png",
-    "keywords": ["KEYWORD1", "KEYWORD2", "KEYWORD3", "machine learning", "computer vision"],
-    "abstract": "FULL_ABSTRACT_TEXT_HERE",
-    "citation": "BIBTEX_CITATION_HERE",
-    "isAccessibleForFree": true,
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "mainEntity": {
-      "@type": "WebPage",
-      "@id": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE"
-    },
-    "about": [
-      {
-        "@type": "Thing",
-        "name": "RESEARCH_AREA_1"
-      },
-      {
-        "@type": "Thing", 
-        "name": "RESEARCH_AREA_2"
-      }
-    ]
-  }
-  </script>
-  
-  <!-- Website/Organization Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "INSTITUTION_OR_LAB_NAME",
-    "url": "https://YOUR_INSTITUTION_WEBSITE.com",
-    "logo": "https://YOUR_DOMAIN.com/static/images/favicon.ico",
-    "sameAs": [
-      "https://twitter.com/YOUR_TWITTER_HANDLE",
-      "https://github.com/YOUR_GITHUB_USERNAME"
-    ]
-  }
-  </script>
 </head>
 <body>
 
-
-  <!-- Scroll to Top Button -->
   <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
     <i class="fas fa-chevron-up"></i>
   </button>
 
-  <!-- More Works Dropdown -->
-  <div class="more-works-container">
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
-      <i class="fas fa-flask"></i>
-      More Works
-      <i class="fas fa-chevron-down dropdown-arrow"></i>
-    </button>
-    <div class="more-works-dropdown" id="moreWorksDropdown">
-      <div class="dropdown-header">
-        <h4>More Works from Our Lab</h4>
-        <button class="close-btn" onclick="toggleMoreWorks()">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="works-list">
-        <!-- TODO: Replace with your lab's related works -->
-        <a href="https://arxiv.org/abs/PAPER_ID_1" class="work-item" target="_blank">
-          <div class="work-info">
-            <!-- TODO: Replace with actual paper title -->
-            <h5>Paper Title 1</h5>
-            <!-- TODO: Replace with brief description -->
-            <p>Brief description of the work and its main contribution.</p>
-            <!-- TODO: Replace with venue and year -->
-            <span class="work-venue">Conference/Journal 2024</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <!-- TODO: Add more related works or remove extra items -->
-        <a href="https://arxiv.org/abs/PAPER_ID_2" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Paper Title 2</h5>
-            <p>Brief description of the work and its main contribution.</p>
-            <span class="work-venue">Conference/Journal 2023</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <a href="https://arxiv.org/abs/PAPER_ID_3" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Paper Title 3</h5>
-            <p>Brief description of the work and its main contribution.</p>
-            <span class="work-venue">Conference/Journal 2023</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-
   <main id="main-content">
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
+
+    <!-- Title & Abstract -->
+    <section class="section hero is-light" id="abstract">
+      <div class="container page-container">
+        <div class="has-text-centered mb-5">
+          <h1 class="title is-2 publication-title">
+            BhVLA: Unified Vision-Language-Action Model for Test-Time In-Context Adaptation via Behavioral Reasoning
+          </h1>
+        </div>
+
         <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <!-- TODO: Replace with your paper title -->
-            <h1 class="title is-1 publication-title">Academic Project Page</h1>
-            <div class="is-size-5 publication-authors">
-              <!-- TODO: Replace with your paper authors and their personal links -->
-              <span class="author-block">
-                <a href="FIRST AUTHOR PERSONAL LINK" target="_blank">First Author</a><sup>*</sup>,</span>
-                <span class="author-block">
-                  <a href="SECOND AUTHOR PERSONAL LINK" target="_blank">Second Author</a><sup>*</sup>,</span>
-                  <span class="author-block">
-                    <a href="THIRD AUTHOR PERSONAL LINK" target="_blank">Third Author</a>
-                  </span>
-                  </div>
-
-                  <div class="is-size-5 publication-authors">
-                    <!-- TODO: Replace with your institution and conference/journal info -->
-                    <span class="author-block">Institution Name<br>Conference name and year</span>
-                    <!-- TODO: Remove this line if no equal contribution -->
-                    <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span>
-                  </div>
-
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- TODO: Update with your arXiv paper ID -->
-                      <span class="link-block">
-                        <a href="https://arxiv.org/pdf/<ARXIV PAPER ID>.pdf" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
-
-                    <!-- TODO: Add your supplementary material PDF or remove this section -->
-                    <span class="link-block">
-                      <a href="static/pdfs/supplementary_material.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span>
-
-                  <!-- TODO: Replace with your GitHub repository URL -->
-                  <span class="link-block">
-                    <a href="https://github.com/YOUR REPO HERE" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-
-                <!-- TODO: Update with your arXiv paper ID -->
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span>
+          <div class="column is-11">
+            <h2 class="title is-3 has-text-centered">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Vision-Language-Action (VLA) models often struggle to exploit demonstrations and execution feedback when facing unseen tasks. We introduce <strong>BhVLA</strong>, a unified VLA model for <em>test-time in-context adaptation</em> through behavioral reasoning. Conditioned on historical observations, executed actions, and optional demonstrations, BhVLA reasons about past behaviors, their outcomes, and future intentions to guide continuous action generation. A three-stage training scheme connects discrete action modeling with an efficient Action Expert, followed by context extension and joint post-training. An automatic annotation pipeline provides behavioral reasoning supervision for over <strong>10,000 hours</strong> of robot data at approximately <strong>$0.02 per episode</strong>. Without test-time parameter updates, BhVLA substantially improves success rates over state-of-the-art baselines in both zero-shot and one-shot evaluations as well as challenging real-world robotic tasks.
+              </p>
+              <ul class="compact-contributions">
+                <li><strong>Test-Time In-Context Adaptation:</strong> Unifies 0-shot reflection (ReAct) and 1-shot demo following via historical observation-action context and behavioral CoT.</li>
+                <li><strong>Scalable CoT Data Engine:</strong> Automatically annotates 10,000+ hours of trajectories at ~$0.02/episode for vision-language-action tri-modal alignment.</li>
+                <li><strong>Strong Generalization:</strong> Outperforms prior SOTA VLAs across 0-shot, 1-shot, and Out-of-Domain real-world manipulation benchmarks.</li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
+    <!-- Method -->
+    <section class="section" id="methodology">
+      <div class="container page-container">
+        <h2 class="title is-3 has-text-centered">Method</h2>
 
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <!-- TODO: Replace with your teaser video -->
-      <video poster="" id="tree" autoplay controls muted loop height="100%" preload="metadata">
-        <!-- TODO: Add your video file path here -->
-        <source src="static/videos/banner_video.mp4" type="video/mp4">
-      </video>
-      <!-- TODO: Replace with your video description -->
-      <h2 class="subtitle has-text-centered">
-        Aliquam vitae elit ullamcorper tellus egestas pellentesque. Ut lacus tellus, maximus vel lectus at, placerat pretium mi. Maecenas dignissim tincidunt vestibulum. Sed consequat hendrerit nisl ut maximus. 
-      </h2>
-    </div>
-  </div>
-</section>
-<!-- End teaser video -->
-
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <!-- TODO: Replace with your paper abstract -->
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin ullamcorper tellus sed ante aliquam tempus. Etiam porttitor urna feugiat nibh elementum, et tempor dolor mattis. Donec accumsan enim augue, a vulputate nisi sodales sit amet. Proin bibendum ex eget mauris cursus euismod nec et nibh. Maecenas ac gravida ante, nec cursus dui. Vivamus purus nibh, placerat ac purus eget, sagittis vestibulum metus. Sed vestibulum bibendum lectus gravida commodo. Pellentesque auctor leo vitae sagittis suscipit.
-          </p>
+        <!-- Architecture -->
+        <div class="columns is-centered mb-6">
+          <div class="column is-12">
+            <div class="figure-box">
+              <img src="static/images/architecture.svg" alt="BhVLA Architecture" class="arch-figure-img" loading="lazy">
+              <p class="figure-caption">
+                <strong>Figure 1. BhVLA Architecture.</strong> Built on a Mixture-of-Transformers (Qwen3.5-4B VLM + Flow Matching DiT Action Expert), BhVLA conditions on instructions, optional demo videos, and historical observations &amp; action tokens to perform concise <code>&lt;think&gt;...&lt;/think&gt;</code> behavioral reasoning before generating continuous actions.
+              </p>
+            </div>
+            <div class="content has-text-justified mt-4">
+              <p>
+                Unlike standard VLA policies that only map current observations to actions, BhVLA incorporates historical observations and executed action tokens $H_i = [O_i, AT_i]$ alongside optional demonstration frames $D$:
+                $$A_t \sim \pi_{\theta, \psi}\!\left(\cdot \;\middle|\; I,\, D,\, H_{t-N:t-1},\, O_t\right)$$
+                At test time, the VLM reflects on past actions, demo guidance, and next intentions via Chain-of-Thought (CoT) and learnable Register Tokens. The DiT Action Expert attends to VLM layer caches to generate continuous actions (regularized by auxiliary future observation prediction during training), which are directly tokenized as action history for the next step without autoregressive decoding latency.
+              </p>
+              <p>
+                <strong>Three-Stage Training:</strong>
+                <strong>(1) Stage 1 AR Pretraining</strong> aligns vision, language, and discrete action tokens with CoT supervision on 10,000+ hours of robot data;
+                <strong>(2) Stage 2 DiT Pretraining</strong> freezes the VLM and trains the Action Expert via flow matching;
+                <strong>(3) Stage 3 Post-Training</strong> extends the context window on long-horizon, 1-shot demo-paired, and error-recovery trajectories (followed by optional <strong>Stage 4</strong> task fine-tuning).
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End paper abstract -->
 
-
-<!-- Image carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <img src="static/images/carousel1.jpg" alt="First research result visualization" loading="lazy"/>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-          First image description.
-        </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/carousel2.jpg" alt="Second research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-          Second image description.
-        </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/carousel3.jpg" alt="Third research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-         Third image description.
-       </h2>
-     </div>
-     <div class="item">
-      <!-- Your image here -->
-      <img src="static/images/carousel4.jpg" alt="Fourth research result visualization" loading="lazy"/>
-      <h2 class="subtitle has-text-centered">
-        Fourth image description.
-      </h2>
-    </div>
-  </div>
-</div>
-</div>
-</section>
-<!-- End image carousel -->
-
-
-
-
-<!-- Youtube video -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <!-- Paper video. -->
-      <h2 class="title is-3">Video Presentation</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          
-          <div class="publication-video">
-            <!-- TODO: Replace with your YouTube video ID -->
-            <iframe src="https://www.youtube.com/embed/JkaxUblCGz0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <!-- CoT Annotation Pipeline -->
+        <div class="columns is-centered">
+          <div class="column is-12">
+            <div class="figure-box">
+              <img src="static/images/cot_pipeline_full.svg" alt="CoT Annotation Pipeline" class="cot-figure-img" loading="lazy">
+              <p class="figure-caption">
+                <strong>Figure 2. Automatic Tri-Modal CoT Annotation Pipeline (~$0.02 / episode).</strong> (1) <em>Keyframe Proposal</em> detects kinematic turning points on CPU and filters false positives with a VLM; (2) <em>Context Description</em> separately extracts visual state transitions and kinematic action deltas; (3) <em>CoT Merging</em> synthesizes structured behavioral reasoning traces and selects Top-$K$ anchors.
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-<!-- End youtube video -->
+    </section>
 
+    <!-- Experiments -->
+    <section class="section hero is-light exp-section" id="experiments">
+      <div class="container page-container">
+        <h2 class="title is-3 has-text-centered">Experiments</h2>
 
-<!-- Video carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3">Another Carousel</h2>
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-video1">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video1" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel1.mp4" type="video/mp4">
-          </video>
+        <!-- 1. Real-World Video Demos -->
+        <div class="exp-block">
+          <h3 class="title is-4 exp-subtitle">Real-World Demonstrations</h3>
+
+          <div class="video-group-block">
+            <div class="video-group-header">
+              <span class="group-badge badge-zeroshot">Zero-Shot Test-Time Adaptation (Stage 3 Checkpoint)</span>
+            </div>
+            <div class="columns is-variable is-6 is-multiline">
+              <div class="column is-6">
+                <div class="video-card">
+                  <div class="video-wrapper">
+                    <video controls autoplay muted loop playsinline preload="metadata" src="static/videos/grasp_food_0shot.mp4?v=3"></video>
+                  </div>
+                  <div class="video-info">
+                    <h5>Grasp Food <span class="vtag vtag-blue">0-Shot &middot; 2x</span></h5>
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-6">
+                <div class="video-card">
+                  <div class="video-wrapper">
+                    <video controls autoplay muted loop playsinline preload="metadata" src="static/videos/lift_bottle_0shot.mp4?v=3"></video>
+                  </div>
+                  <div class="video-info">
+                    <h5>Lift Bottle <span class="vtag vtag-blue">0-Shot &middot; 3x</span></h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-group-block">
+            <div class="video-group-header">
+              <span class="group-badge badge-downstream">Downstream Task Fine-Tuning</span>
+            </div>
+            <div class="columns is-variable is-5 is-multiline is-centered">
+              <div class="column is-6">
+                <div class="video-card">
+                  <div class="video-wrapper">
+                    <video controls autoplay muted loop playsinline preload="metadata" src="static/videos/fold_shirt.mp4?v=3"></video>
+                  </div>
+                  <div class="video-info">
+                    <h5>Fold Shirt <span class="vtag vtag-purple">Deformable &middot; 2x</span></h5>
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-6">
+                <div class="video-card">
+                  <div class="video-wrapper">
+                    <video controls autoplay muted loop playsinline preload="metadata" src="static/videos/fold_towel.mp4?v=3"></video>
+                  </div>
+                  <div class="video-info">
+                    <h5>Fold Towel <span class="vtag vtag-purple">Deformable &middot; 1x</span></h5>
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-4">
+                <div class="video-card">
+                  <div class="video-wrapper">
+                    <video controls autoplay muted loop playsinline preload="metadata" src="static/videos/clean_dishes.mp4?v=3"></video>
+                  </div>
+                  <div class="video-info">
+                    <h5>Clean Dishes <span class="vtag vtag-amber">Long-Horizon &middot; 2x</span></h5>
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-4">
+                <div class="video-card">
+                  <div class="video-wrapper">
+                    <video controls autoplay muted loop playsinline preload="metadata" src="static/videos/hang_key.mp4?v=3"></video>
+                  </div>
+                  <div class="video-info">
+                    <h5>Hang Key <span class="vtag vtag-emerald">Dexterous &middot; 2x</span></h5>
+                  </div>
+                </div>
+              </div>
+
+              <div class="column is-4">
+                <div class="video-card">
+                  <div class="video-wrapper">
+                    <video controls autoplay muted loop playsinline preload="metadata" src="static/videos/stack_cube.mp4?v=3"></video>
+                  </div>
+                  <div class="video-info">
+                    <h5>Stack Cube <span class="vtag vtag-emerald">Pick &amp; Place &middot; 2x</span></h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="item item-video2">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video2" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel2.mp4" type="video/mp4">
-          </video>
+
+        <!-- 2. Quantitative Tables -->
+        <div class="exp-block">
+          <h3 class="title is-4 exp-subtitle">Quantitative Results</h3>
+
+          <!-- Table 1A: Simulation -->
+          <div class="table-block">
+            <div class="table-container-card">
+              <div class="table-scroll">
+                <table class="academic-table">
+                  <thead>
+                    <tr>
+                      <th rowspan="2" class="text-left">Method</th>
+                      <th colspan="4">0-Shot</th>
+                      <th colspan="4">1-Shot</th>
+                    </tr>
+                    <tr>
+                      <th>Stack Bowls</th>
+                      <th>Cover Blocks</th>
+                      <th>Make Toast</th>
+                      <th class="col-avg">Avg.</th>
+                      <th>Stack Bowls</th>
+                      <th>Cover Blocks</th>
+                      <th>Make Toast</th>
+                      <th class="col-avg">Avg.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="text-left">$\pi_{0.5}$</td>
+                      <td>17.1</td>
+                      <td>0.0</td>
+                      <td>0.0</td>
+                      <td class="col-avg">5.7</td>
+                      <td>4.8</td>
+                      <td>0.0</td>
+                      <td>0.0</td>
+                      <td class="col-avg">1.6</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">G0.5</td>
+                      <td>0.0</td>
+                      <td>0.0</td>
+                      <td>0.0</td>
+                      <td class="col-avg">0.0</td>
+                      <td>4.2</td>
+                      <td>0.0</td>
+                      <td>0.0</td>
+                      <td class="col-avg">1.4</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">DM0.5</td>
+                      <td>1.2</td>
+                      <td>0.0</td>
+                      <td>0.0</td>
+                      <td class="col-avg">0.4</td>
+                      <td>3.0</td>
+                      <td>0.0</td>
+                      <td>0.0</td>
+                      <td class="col-avg">1.0</td>
+                    </tr>
+                    <tr class="row-ours">
+                      <td class="text-left"><strong>BhVLA (Ours)</strong></td>
+                      <td><strong>18.0</strong></td>
+                      <td><strong>1.1</strong></td>
+                      <td><strong>2.0</strong></td>
+                      <td class="col-avg"><strong>7.0</strong></td>
+                      <td><strong>24.2</strong></td>
+                      <td><strong>3.7</strong></td>
+                      <td><strong>6.0</strong></td>
+                      <td class="col-avg"><strong>11.3</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-caption">
+              <strong>Table 1 (a).</strong> Test-Time In-Context Adaptation on RoboDojo Simulation (Scores).
+            </p>
+          </div>
+
+          <!-- Table 1B: Real-World 0/1-shot (Tasks vertical, 0/1-shot horizontal) -->
+          <div class="table-block">
+            <div class="table-container-card">
+              <div class="table-scroll">
+                <table class="academic-table">
+                  <thead>
+                    <tr>
+                      <th class="text-left">Task (Real-World)</th>
+                      <th>0-Shot Success Rate</th>
+                      <th>1-Shot Success Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="text-left">Grasp Food</td>
+                      <td>0.14</td>
+                      <td><strong>0.24</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">Lift Bottle</td>
+                      <td><strong>0.38</strong></td>
+                      <td>0.33</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">Grasp Key</td>
+                      <td>0.05</td>
+                      <td>0.05</td>
+                    </tr>
+                    <tr class="row-ours">
+                      <td class="text-left"><strong>Average</strong></td>
+                      <td><strong>0.19</strong></td>
+                      <td><strong>0.21</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-caption">
+              <strong>Table 1 (b).</strong> Real-World Test-Time Adaptation Success Rates of BhVLA (Stage 3 Checkpoint).
+            </p>
+          </div>
+
+          <!-- Table 2: Real-World Downstream -->
+          <div class="table-block">
+            <div class="table-container-card">
+              <div class="table-scroll">
+                <table class="academic-table">
+                  <thead>
+                    <tr>
+                      <th rowspan="2" class="text-left">Method</th>
+                      <th colspan="4">In-Domain</th>
+                      <th colspan="4">Out-of-Domain (OoD)</th>
+                    </tr>
+                    <tr>
+                      <th>Pick &amp; Place</th>
+                      <th>Dexterous</th>
+                      <th>Long-Horizon</th>
+                      <th class="col-avg">Avg.</th>
+                      <th>Pick &amp; Place</th>
+                      <th>Dexterous</th>
+                      <th>Long-Horizon</th>
+                      <th class="col-avg">Avg.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="text-left">$\pi_{0.5}$</td>
+                      <td><strong>0.810</strong></td>
+                      <td><strong>0.651</strong></td>
+                      <td><u>0.476</u></td>
+                      <td class="col-avg"><u>0.646</u></td>
+                      <td><u>0.548</u></td>
+                      <td><u>0.206</u></td>
+                      <td><u>0.048</u></td>
+                      <td class="col-avg"><u>0.267</u></td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">G0.5</td>
+                      <td>0.667</td>
+                      <td>0.444</td>
+                      <td>0.286</td>
+                      <td class="col-avg">0.466</td>
+                      <td>0.405</td>
+                      <td>0.127</td>
+                      <td>0.000</td>
+                      <td class="col-avg">0.177</td>
+                    </tr>
+                    <tr class="row-ours">
+                      <td class="text-left"><strong>BhVLA (Ours)</strong></td>
+                      <td><u>0.786</u></td>
+                      <td><strong>0.651</strong></td>
+                      <td><strong>0.524</strong></td>
+                      <td class="col-avg"><strong>0.654</strong></td>
+                      <td><strong>0.571</strong></td>
+                      <td><strong>0.238</strong></td>
+                      <td><strong>0.381</strong></td>
+                      <td class="col-avg"><strong>0.397</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-caption">
+              <strong>Table 2.</strong> Real-World Downstream Fine-Tuning Success Rates (In-Domain &amp; Out-of-Domain).
+            </p>
+          </div>
+
+          <!-- Table 3: Ablation -->
+          <div class="table-block">
+            <div class="table-container-card">
+              <div class="table-scroll">
+                <table class="academic-table">
+                  <thead>
+                    <tr>
+                      <th class="text-left">Setting</th>
+                      <th>0-Shot</th>
+                      <th>1-Shot</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="text-left">w/o CoT</td>
+                      <td>5.2</td>
+                      <td>1.8</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">Naive CoT</td>
+                      <td>9.4</td>
+                      <td>8.8</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">w/o history</td>
+                      <td>4.6</td>
+                      <td>0.6</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">wrong demo</td>
+                      <td>&mdash;</td>
+                      <td>0.0</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">w/o demo-pair</td>
+                      <td>10.4</td>
+                      <td>2.4</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">w/o expansion</td>
+                      <td>5.8</td>
+                      <td>1.2</td>
+                    </tr>
+                    <tr class="row-ours">
+                      <td class="text-left"><strong>BhVLA (All)</strong></td>
+                      <td><strong>18.0</strong></td>
+                      <td><strong>24.2</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-caption">
+              <strong>Table 3.</strong> Ablation Study on RoboDojo.
+            </p>
+          </div>
+
         </div>
-        <div class="item item-video3">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video3" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel3.mp4" type="video/mp4">
-          </video>
-        </div>
+
       </div>
-    </div>
-  </div>
-</section>
-<!-- End video carousel -->
+    </section>
 
+  </main>
 
-
-
-
-
-<!-- Paper poster -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Poster</h2>
-
-      <!-- TODO: Replace with your poster PDF -->
-      <iframe  src="static/pdfs/sample.pdf" width="100%" height="550">
-          </iframe>
-        
-      </div>
-    </div>
-  </section>
-<!--End paper poster -->
-
-
-
-<!--BibTex citation -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <div class="bibtex-header">
-        <h2 class="title">BibTeX</h2>
-        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-          <i class="fas fa-copy"></i>
-          <span class="copy-text">Copy</span>
-        </button>
-      </div>
-      <pre id="bibtex-code"><code>@article{YourPaperKey2024,
-  title={Your Paper Title Here},
-  author={First Author and Second Author and Third Author},
-  journal={Conference/Journal Name},
-  year={2024},
-  url={https://your-domain.com/your-project-page}
-}</code></pre>
-    </div>
-</section>
-<!--End BibTex citation -->
-
-
-  <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
+</body>
+</html>
