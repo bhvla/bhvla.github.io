@@ -4,14 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
-  <meta name="title" content="BhVLA: Unified Vision-Language-Action Model for Test-Time In-Context Adaptation">
+  <meta name="title" content="BhVLA: Learning to Adapt In Context through Behavioral Reasoning">
   <meta name="description" content="BhVLA is a unified VLA model enabling test-time in-context adaptation through behavioral reasoning.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="language" content="English">
 
   <title>BhVLA</title>
-  
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
@@ -42,7 +40,7 @@
       <div class="container page-container">
         <div class="has-text-centered mb-5">
           <h1 class="title is-2 publication-title">
-            BhVLA: Unified Vision-Language-Action Model for Test-Time In-Context Adaptation via Behavioral Reasoning
+            BhVLA: Learning to Adapt In Context through Behavioral Reasoning
           </h1>
         </div>
 
@@ -51,12 +49,12 @@
             <h2 class="title is-3 has-text-centered">Abstract</h2>
             <div class="content has-text-justified">
               <p>
-                Vision-Language-Action (VLA) models often struggle to exploit demonstrations and execution feedback when facing unseen tasks. We introduce <strong>BhVLA</strong>, a unified VLA model for <em>test-time in-context adaptation</em> through behavioral reasoning. Conditioned on historical observations, executed actions, and optional demonstrations, BhVLA reasons about past behaviors, their outcomes, and future intentions to guide continuous action generation. A three-stage training scheme connects discrete action modeling with an efficient Action Expert, followed by context extension and joint post-training. An automatic annotation pipeline provides behavioral reasoning supervision for over <strong>10,000 hours</strong> of robot data at approximately <strong>$0.02 per episode</strong>. Without test-time parameter updates, BhVLA substantially improves success rates over state-of-the-art baselines in both zero-shot and one-shot evaluations as well as challenging real-world robotic tasks.
+                Vision-Language-Action (VLA) models often struggle to exploit demonstrations and execution feedback when facing unseen tasks. We introduce <strong>BhVLA</strong>, a unified VLA model for <em>test-time in-context adaptation</em> through behavioral reasoning. Conditioned on historical observations, executed actions, and optional demonstrations, BhVLA reasons about past behaviors, their outcomes, and future intentions to guide continuous action generation. A three-stage training scheme connects discrete action modeling with an efficient Action Expert, followed by context extension and joint post-training. An automatic annotation pipeline provides behavioral reasoning supervision for <strong>11,231 hours</strong> of robot data at approximately <strong>$0.02 per episode</strong>. Without test-time parameter updates, BhVLA substantially improves success rates over state-of-the-art baselines in both zero-shot and one-shot evaluations as well as challenging real-world robotic tasks.
               </p>
               <ul class="compact-contributions">
                 <li><strong>Test-Time In-Context Adaptation:</strong> Unifies 0-shot reflection (ReAct) and 1-shot demo following via historical observation-action context and behavioral CoT.</li>
-                <li><strong>Scalable CoT Data Engine:</strong> Automatically annotates 10,000+ hours of trajectories at ~$0.02/episode for vision-language-action tri-modal alignment.</li>
-                <li><strong>Strong Generalization:</strong> Outperforms prior SOTA VLAs across 0-shot, 1-shot, and Out-of-Domain real-world manipulation benchmarks.</li>
+                <li><strong>Scalable CoT Data Engine:</strong> Automatically annotates 11,231 hours of trajectories at ~$0.02/episode for vision-language-action tri-modal alignment.</li>
+                <li><strong>Strong Generalization:</strong> Outperforms prior SOTA VLAs across 0-shot, 1-shot, RoboTwin, and Out-of-Domain real-world manipulation benchmarks.</li>
               </ul>
             </div>
           </div>
@@ -86,7 +84,7 @@
               </p>
               <p>
                 <strong>Three-Stage Training:</strong>
-                <strong>(1) Stage 1 AR Pretraining</strong> aligns vision, language, and discrete action tokens with CoT supervision on 10,000+ hours of robot data;
+                <strong>(1) Stage 1 AR Pretraining</strong> aligns vision, language, and discrete action tokens with CoT supervision on 11,231 hours of robot data;
                 <strong>(2) Stage 2 DiT Pretraining</strong> freezes the VLM and trains the Action Expert via flow matching;
                 <strong>(3) Stage 3 Post-Training</strong> extends the context window on long-horizon, 1-shot demo-paired, and error-recovery trajectories (followed by optional <strong>Stage 4</strong> task fine-tuning).
               </p>
@@ -100,7 +98,7 @@
             <div class="figure-box">
               <img src="static/images/cot_pipeline_full.svg" alt="CoT Annotation Pipeline" class="cot-figure-img" loading="lazy">
               <p class="figure-caption">
-                <strong>Figure 2. Automatic Tri-Modal CoT Annotation Pipeline (~$0.02 / episode).</strong> (1) <em>Keyframe Proposal</em> detects kinematic turning points on CPU and filters false positives with a VLM; (2) <em>Context Description</em> separately extracts visual state transitions and kinematic action deltas; (3) <em>CoT Merging</em> synthesizes structured behavioral reasoning traces and selects Top-$K$ anchors.
+                <strong>Figure 2. Automatic Tri-Modal CoT Annotation Pipeline (~$0.02 / episode).</strong> (1) <em>Keyframe Proposal</em> detects kinematic turning points on CPU and filters false positives with a VLM; (2) <em>Context Description</em> separately extracts visual state transitions and kinematic action deltas; (3) <em>CoT Merging</em> synthesizes natural-language behavioral reasoning traces and selects Top-$K$ anchors.
               </p>
             </div>
           </div>
@@ -157,7 +155,7 @@
                     <video controls autoplay muted loop playsinline preload="metadata" src="static/videos/fold_shirt.mp4?v=3"></video>
                   </div>
                   <div class="video-info">
-                    <h5>Fold Shirt <span class="vtag vtag-purple">Deformable &middot; 2x</span></h5>
+                    <h5>Fold Clothes <span class="vtag vtag-purple">Deformable &middot; 2x</span></h5>
                   </div>
                 </div>
               </div>
@@ -179,7 +177,7 @@
                     <video controls autoplay muted loop playsinline preload="metadata" src="static/videos/clean_dishes.mp4?v=3"></video>
                   </div>
                   <div class="video-info">
-                    <h5>Clean Dishes <span class="vtag vtag-amber">Long-Horizon &middot; 2x</span></h5>
+                    <h5>Tableware <span class="vtag vtag-emerald">Pick &amp; Place &middot; 2x</span></h5>
                   </div>
                 </div>
               </div>
@@ -201,7 +199,7 @@
                     <video controls autoplay muted loop playsinline preload="metadata" src="static/videos/stack_cube.mp4?v=3"></video>
                   </div>
                   <div class="video-info">
-                    <h5>Stack Cube <span class="vtag vtag-emerald">Pick &amp; Place &middot; 2x</span></h5>
+                    <h5>Stack Blocks <span class="vtag vtag-emerald">Pick &amp; Place &middot; 2x</span></h5>
                   </div>
                 </div>
               </div>
@@ -215,77 +213,86 @@
 
           <!-- Table 1A: Simulation -->
           <div class="table-block">
-            <div class="table-container-card">
-              <div class="table-scroll">
-                <table class="academic-table">
-                  <thead>
-                    <tr>
-                      <th rowspan="2" class="text-left">Method</th>
-                      <th colspan="4">0-Shot</th>
-                      <th colspan="4">1-Shot</th>
-                    </tr>
-                    <tr>
-                      <th>Stack Bowls</th>
-                      <th>Cover Blocks</th>
-                      <th>Make Toast</th>
-                      <th class="col-avg">Avg.</th>
-                      <th>Stack Bowls</th>
-                      <th>Cover Blocks</th>
-                      <th>Make Toast</th>
-                      <th class="col-avg">Avg.</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="text-left">$\pi_{0.5}$</td>
-                      <td>17.1</td>
-                      <td>0.0</td>
-                      <td>0.0</td>
-                      <td class="col-avg">5.7</td>
-                      <td>4.8</td>
-                      <td>0.0</td>
-                      <td>0.0</td>
-                      <td class="col-avg">1.6</td>
-                    </tr>
-                    <tr>
-                      <td class="text-left">G0.5</td>
-                      <td>0.0</td>
-                      <td>0.0</td>
-                      <td>0.0</td>
-                      <td class="col-avg">0.0</td>
-                      <td>4.2</td>
-                      <td>0.0</td>
-                      <td>0.0</td>
-                      <td class="col-avg">1.4</td>
-                    </tr>
-                    <tr>
-                      <td class="text-left">DM0.5</td>
-                      <td>1.2</td>
-                      <td>0.0</td>
-                      <td>0.0</td>
-                      <td class="col-avg">0.4</td>
-                      <td>3.0</td>
-                      <td>0.0</td>
-                      <td>0.0</td>
-                      <td class="col-avg">1.0</td>
-                    </tr>
-                    <tr class="row-ours">
-                      <td class="text-left"><strong>BhVLA (Ours)</strong></td>
-                      <td><strong>18.0</strong></td>
-                      <td><strong>1.1</strong></td>
-                      <td><strong>2.0</strong></td>
-                      <td class="col-avg"><strong>7.0</strong></td>
-                      <td><strong>24.2</strong></td>
-                      <td><strong>3.7</strong></td>
-                      <td><strong>6.0</strong></td>
-                      <td class="col-avg"><strong>11.3</strong></td>
-                    </tr>
-                  </tbody>
-                </table>
+            <div class="table-split">
+              <div>
+                <p class="table-split-label">0-Shot</p>
+                <div class="table-container-card">
+                  <table class="academic-table">
+                    <thead>
+                      <tr>
+                        <th class="text-left">Method</th>
+                        <th>Stack Bowls</th>
+                        <th>Cover Blocks</th>
+                        <th>Make Toast</th>
+                        <th class="col-avg">Avg.</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="text-left">$\pi_{0.5}$</td>
+                        <td><u>7.0</u></td><td><u>0.0</u></td><td><u>0.0</u></td><td class="col-avg"><u>2.3</u></td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">G0.5</td>
+                        <td>0.0</td><td><u>0.0</u></td><td><u>0.0</u></td><td class="col-avg">0.0</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">DM0.5</td>
+                        <td>1.2</td><td><u>0.0</u></td><td><u>0.0</u></td><td class="col-avg">0.4</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">RoboTTT</td>
+                        <td>3.0</td><td><u>0.0</u></td><td><u>0.0</u></td><td class="col-avg">1.0</td>
+                      </tr>
+                      <tr class="row-ours">
+                        <td class="text-left"><strong>BhVLA (Ours)</strong></td>
+                        <td><strong>18.0</strong></td><td><strong>1.1</strong></td><td><strong>2.0</strong></td><td class="col-avg"><strong>7.0</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <p class="table-split-label">1-Shot</p>
+                <div class="table-container-card">
+                  <table class="academic-table">
+                    <thead>
+                      <tr>
+                        <th class="text-left">Method</th>
+                        <th>Stack Bowls</th>
+                        <th>Cover Blocks</th>
+                        <th>Make Toast</th>
+                        <th class="col-avg">Avg.</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="text-left">$\pi_{0.5}$</td>
+                        <td>4.8</td><td><u>0.0</u></td><td>0.0</td><td class="col-avg">1.6</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">G0.5</td>
+                        <td>4.2</td><td><u>0.0</u></td><td>0.0</td><td class="col-avg">1.4</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">DM0.5</td>
+                        <td>3.0</td><td><u>0.0</u></td><td><u>3.0</u></td><td class="col-avg">2.0</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">RoboTTT</td>
+                        <td><u>10.4</u></td><td><u>0.0</u></td><td>1.0</td><td class="col-avg"><u>3.8</u></td>
+                      </tr>
+                      <tr class="row-ours">
+                        <td class="text-left"><strong>BhVLA (Ours)</strong></td>
+                        <td><strong>24.2</strong></td><td><strong>3.7</strong></td><td><strong>6.0</strong></td><td class="col-avg"><strong>11.3</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
             <p class="table-caption">
-              <strong>Table 1 (a).</strong> Test-Time In-Context Adaptation on RoboDojo Simulation (Scores).
+              <strong>Table 1 (a).</strong> Test-time in-context adaptation on RoboDojo (task scores, not success rates). Avg. is the mean of the three scores. Bold is best, underline is second.
             </p>
           </div>
 
@@ -304,95 +311,199 @@
                   <tbody>
                     <tr>
                       <td class="text-left">Grasp Food</td>
-                      <td>0.14</td>
-                      <td><strong>0.24</strong></td>
+                      <td>0.143</td>
+                      <td><strong>0.238</strong></td>
                     </tr>
                     <tr>
                       <td class="text-left">Lift Bottle</td>
-                      <td><strong>0.38</strong></td>
-                      <td>0.33</td>
+                      <td>0.286</td>
+                      <td><strong>0.381</strong></td>
                     </tr>
                     <tr>
-                      <td class="text-left">Grasp Key</td>
-                      <td>0.05</td>
-                      <td>0.05</td>
+                      <td class="text-left">Pick Key</td>
+                      <td><strong>0.095</strong></td>
+                      <td>0.048</td>
                     </tr>
                     <tr class="row-ours">
                       <td class="text-left"><strong>Average</strong></td>
-                      <td><strong>0.19</strong></td>
-                      <td><strong>0.21</strong></td>
+                      <td><strong>0.175</strong></td>
+                      <td><strong>0.222</strong></td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </div>
             <p class="table-caption">
-              <strong>Table 1 (b).</strong> Real-World Test-Time Adaptation Success Rates of BhVLA (Stage 3 Checkpoint).
+              <strong>Table 1 (b).</strong> Real-world test-time success rates of BhVLA (Stage 3 checkpoint, 21 rollouts). Every baseline succeeds on 0/21 trials.
+            </p>
+          </div>
+
+          <div class="table-block">
+            <div class="table-split">
+              <div>
+                <p class="table-split-label">0-Shot</p>
+                <div class="table-container-card">
+                  <table class="academic-table">
+                    <thead>
+                      <tr>
+                        <th class="text-left">Method</th>
+                        <th>Adjust Bottle</th>
+                        <th>Place Object Basket</th>
+                        <th>Pick Dual Bottles</th>
+                        <th class="col-avg">Avg. (%)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="text-left">$\pi_{0.5}$</td>
+                        <td><u>11</u></td><td><u>9</u></td><td><u>1</u></td><td class="col-avg"><u>14.0</u></td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">G0.5</td>
+                        <td>2</td><td>7</td><td>0</td><td class="col-avg">6.0</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">DM0.5</td>
+                        <td>4</td><td>4</td><td>0</td><td class="col-avg">5.3</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">RoboTTT</td>
+                        <td>5</td><td>6</td><td>0</td><td class="col-avg">7.3</td>
+                      </tr>
+                      <tr class="row-ours">
+                        <td class="text-left"><strong>BhVLA (Ours)</strong></td>
+                        <td><strong>19</strong></td><td><strong>12</strong></td><td><strong>6</strong></td><td class="col-avg"><strong>24.7</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <p class="table-split-label">1-Shot</p>
+                <div class="table-container-card">
+                  <table class="academic-table">
+                    <thead>
+                      <tr>
+                        <th class="text-left">Method</th>
+                        <th>Adjust Bottle</th>
+                        <th>Place Object Basket</th>
+                        <th>Pick Dual Bottles</th>
+                        <th class="col-avg">Avg. (%)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="text-left">$\pi_{0.5}$</td>
+                        <td>8</td><td><u>7</u></td><td>1</td><td class="col-avg">10.7</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">G0.5</td>
+                        <td>7</td><td>6</td><td>0</td><td class="col-avg">8.7</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">DM0.5</td>
+                        <td>7</td><td>5</td><td><u>2</u></td><td class="col-avg">9.3</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">RoboTTT</td>
+                        <td><u>11</u></td><td><u>7</u></td><td>1</td><td class="col-avg"><u>12.7</u></td>
+                      </tr>
+                      <tr class="row-ours">
+                        <td class="text-left"><strong>BhVLA (Ours)</strong></td>
+                        <td><strong>27</strong></td><td><strong>14</strong></td><td><strong>8</strong></td><td class="col-avg"><strong>32.7</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <p class="table-caption">
+              <strong>Table 1 (c).</strong> RoboTwin test-time adaptation. Counts are successes out of 50. Avg. is the macro-average success rate. Bold is best, underline is second.
             </p>
           </div>
 
           <!-- Table 2: Real-World Downstream -->
           <div class="table-block">
-            <div class="table-container-card">
-              <div class="table-scroll">
-                <table class="academic-table">
-                  <thead>
-                    <tr>
-                      <th rowspan="2" class="text-left">Method</th>
-                      <th colspan="4">In-Domain</th>
-                      <th colspan="4">Out-of-Domain (OoD)</th>
-                    </tr>
-                    <tr>
-                      <th>Pick &amp; Place</th>
-                      <th>Dexterous</th>
-                      <th>Long-Horizon</th>
-                      <th class="col-avg">Avg.</th>
-                      <th>Pick &amp; Place</th>
-                      <th>Dexterous</th>
-                      <th>Long-Horizon</th>
-                      <th class="col-avg">Avg.</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="text-left">$\pi_{0.5}$</td>
-                      <td><strong>0.810</strong></td>
-                      <td><strong>0.651</strong></td>
-                      <td><u>0.476</u></td>
-                      <td class="col-avg"><u>0.646</u></td>
-                      <td><u>0.548</u></td>
-                      <td><u>0.206</u></td>
-                      <td><u>0.048</u></td>
-                      <td class="col-avg"><u>0.267</u></td>
-                    </tr>
-                    <tr>
-                      <td class="text-left">G0.5</td>
-                      <td>0.667</td>
-                      <td>0.444</td>
-                      <td>0.286</td>
-                      <td class="col-avg">0.466</td>
-                      <td>0.405</td>
-                      <td>0.127</td>
-                      <td>0.000</td>
-                      <td class="col-avg">0.177</td>
-                    </tr>
-                    <tr class="row-ours">
-                      <td class="text-left"><strong>BhVLA (Ours)</strong></td>
-                      <td><u>0.786</u></td>
-                      <td><strong>0.651</strong></td>
-                      <td><strong>0.524</strong></td>
-                      <td class="col-avg"><strong>0.654</strong></td>
-                      <td><strong>0.571</strong></td>
-                      <td><strong>0.238</strong></td>
-                      <td><strong>0.381</strong></td>
-                      <td class="col-avg"><strong>0.397</strong></td>
-                    </tr>
-                  </tbody>
-                </table>
+            <div class="table-split">
+              <div>
+                <p class="table-split-label">In-Domain</p>
+                <div class="table-container-card">
+                  <table class="academic-table">
+                    <thead>
+                      <tr>
+                        <th class="text-left">Method</th>
+                        <th>Pick &amp; Place</th>
+                        <th>Dexterous</th>
+                        <th>Long-Horizon</th>
+                        <th class="col-avg">Avg.</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="text-left">$\pi_{0.5}$</td>
+                        <td><u>0.762</u></td><td><u>0.619</u></td><td><u>0.429</u></td><td class="col-avg"><u>0.603</u></td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">G0.5</td>
+                        <td>0.619</td><td>0.444</td><td>0.286</td><td class="col-avg">0.450</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">DM0.5</td>
+                        <td>0.500</td><td>0.476</td><td>0.333</td><td class="col-avg">0.436</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">RoboTTT</td>
+                        <td>0.333</td><td>0.397</td><td>0.286</td><td class="col-avg">0.339</td>
+                      </tr>
+                      <tr class="row-ours">
+                        <td class="text-left"><strong>BhVLA (Ours)</strong></td>
+                        <td><strong>0.833</strong></td><td><strong>0.714</strong></td><td><strong>0.619</strong></td><td class="col-avg"><strong>0.722</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <p class="table-split-label">Out-of-Domain</p>
+                <div class="table-container-card">
+                  <table class="academic-table">
+                    <thead>
+                      <tr>
+                        <th class="text-left">Method</th>
+                        <th>Pick &amp; Place</th>
+                        <th>Dexterous</th>
+                        <th>Long-Horizon</th>
+                        <th class="col-avg">Avg.</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="text-left">$\pi_{0.5}$</td>
+                        <td><u>0.548</u></td><td><u>0.190</u></td><td>0.048</td><td class="col-avg"><u>0.262</u></td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">G0.5</td>
+                        <td>0.405</td><td>0.127</td><td>0.000</td><td class="col-avg">0.177</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">DM0.5</td>
+                        <td>0.214</td><td>0.159</td><td><u>0.143</u></td><td class="col-avg">0.172</td>
+                      </tr>
+                      <tr>
+                        <td class="text-left">RoboTTT</td>
+                        <td>0.190</td><td>0.048</td><td>0.000</td><td class="col-avg">0.079</td>
+                      </tr>
+                      <tr class="row-ours">
+                        <td class="text-left"><strong>BhVLA (Ours)</strong></td>
+                        <td><strong>0.619</strong></td><td><strong>0.254</strong></td><td><strong>0.381</strong></td><td class="col-avg"><strong>0.418</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
             <p class="table-caption">
-              <strong>Table 2.</strong> Real-World Downstream Fine-Tuning Success Rates (In-Domain &amp; Out-of-Domain).
+              <strong>Table 2.</strong> Downstream fine-tuning success rates. Each category rate pools 21 rollouts per task. Avg. is the mean of the three category rates. Bold is best, underline is second.
             </p>
           </div>
 
@@ -420,7 +531,7 @@
                       <td>8.8</td>
                     </tr>
                     <tr>
-                      <td class="text-left">w/o history</td>
+                      <td class="text-left">w/o history AT</td>
                       <td>4.6</td>
                       <td>0.6</td>
                     </tr>
@@ -433,6 +544,11 @@
                       <td class="text-left">w/o demo-pair</td>
                       <td>10.4</td>
                       <td>2.4</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">disable CoT</td>
+                      <td>7.6</td>
+                      <td>11.0</td>
                     </tr>
                     <tr>
                       <td class="text-left">w/o expansion</td>
@@ -449,7 +565,55 @@
               </div>
             </div>
             <p class="table-caption">
-              <strong>Table 3.</strong> Ablation Study on RoboDojo.
+              <strong>Table 3.</strong> Ablation scores on RoboDojo Stack Bowls (25 shared seeds).
+            </p>
+          </div>
+
+          <h3 class="title is-4 exp-subtitle">Action–Language Alignment</h3>
+
+          <div class="figure-box mb-6">
+            <img src="static/images/visualize_embedding.png" alt="t-SNE of action and language token embeddings" class="arch-figure-img">
+            <p class="figure-caption">
+              <strong>Figure 3. Token embedding visualization.</strong> t-SNE of action tokens (red) and language tokens (blue) under naive CoT (left) and our richer behavioral CoT (right). The right panel mixes the two token types, while the left panel keeps action tokens in a separate region. Both panels contain one detached action-token cluster; those tokens do not occur in pretraining and keep their random initialization.
+            </p>
+          </div>
+
+          <div class="table-block">
+            <div class="table-container-card">
+              <table class="academic-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2" class="text-left">Method</th>
+                    <th colspan="2">Accuracy</th>
+                    <th colspan="2">Perplexity</th>
+                  </tr>
+                  <tr>
+                    <th>Seen</th>
+                    <th>Unseen</th>
+                    <th>Seen</th>
+                    <th>Unseen</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-left">Naive CoT</td>
+                    <td><u>9/100</u></td>
+                    <td><u>1/30</u></td>
+                    <td><u>8.84</u></td>
+                    <td><u>39.8</u></td>
+                  </tr>
+                  <tr class="row-ours">
+                    <td class="text-left"><strong>BhVLA (Ours)</strong></td>
+                    <td><strong>73/100</strong></td>
+                    <td><strong>12/30</strong></td>
+                    <td><strong>1.67</strong></td>
+                    <td><strong>6.73</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-caption">
+              <strong>Table 4.</strong> Describing action tokens with no images, history, or task instruction. Accuracy is higher-is-better; perplexity on the ground-truth description is lower-is-better. Seen uses 100 samples and unseen uses 30. Bold is best, underline is second.
             </p>
           </div>
 
@@ -459,6 +623,19 @@
     </section>
 
   </main>
+
+  <footer class="footer">
+    <div class="container page-container">
+      <div class="content has-text-centered">
+        <p>
+          This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a> project page.
+          You are free to borrow the source code of this website, we just ask that you link back to this page in the footer.
+          <br>
+          This website is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
 
 </body>
 </html>

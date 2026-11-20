@@ -431,7 +431,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.5rem;
 }
 
 .vtag {
@@ -439,6 +440,9 @@ body {
   font-weight: 700;
   padding: 0.22rem 0.7rem;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
 .vtag-blue {
@@ -496,6 +500,22 @@ body {
   overflow-x: auto;
 }
 
+.table-split {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+  width: 100%;
+}
+
+.table-split-label {
+  margin: 0 0 0.45rem;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
 .academic-table {
   width: auto;
   border-collapse: collapse;
@@ -510,6 +530,10 @@ body {
   border-bottom: 1px solid #e2e8f0;
   border-right: 1px solid #eef2f6;
   white-space: nowrap;
+}
+
+.academic-table th {
+  white-space: normal;
 }
 
 .academic-table th:last-child,
@@ -580,7 +604,8 @@ code {
 
 .footer .content {
   color: var(--text-light);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
 }
 
 .footer a {
